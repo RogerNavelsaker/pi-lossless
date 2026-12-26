@@ -27,4 +27,6 @@ coverage/
 .agents/local/
 .vitest/
 .devenv/
+.den/.cache
+.den/.gc-root
 .direnv/
