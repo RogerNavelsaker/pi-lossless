@@ -2,36 +2,36 @@
 import Icon from "blume/components/Icon.astro";
 
 interface Props {
-	command: string;
-	hostCommand?: boolean;
-	size?: "default" | "compact";
-	tone?: "surface" | "muted" | "violet";
+  command: string;
+  hostCommand?: boolean;
+  size?: "default" | "compact";
+  tone?: "surface" | "muted" | "violet";
 }
 
 const { command, hostCommand = false, size = "default", tone = "surface" } = Astro.props;
 const compact = size === "compact";
 
 const frame =
-	tone === "violet"
-		? "border-transparent bg-white"
-		: tone === "muted"
-			? "border-transparent bg-muted"
-			: "border-border bg-[var(--landing-surface)]";
+  tone === "violet"
+    ? "border-transparent bg-white"
+    : tone === "muted"
+      ? "border-transparent bg-muted"
+      : "border-border bg-[var(--landing-surface)]";
 const codeClass = compact
-	? "text-[11px]"
-	: tone === "violet"
-		? "text-base text-[#18181b]"
-		: "text-base text-foreground";
+  ? "text-[11px]"
+  : tone === "violet"
+    ? "text-base text-[#18181b]"
+    : "text-base text-foreground";
 const promptClass = compact
-	? "text-[12px]"
-	: tone === "violet"
-		? "text-base text-[#6b6b75]"
-		: "text-base text-[var(--landing-faint)]";
+  ? "text-[12px]"
+  : tone === "violet"
+    ? "text-base text-[#6b6b75]"
+    : "text-base text-[var(--landing-faint)]";
 const buttonClass = compact
-	? "bg-transparent text-[var(--landing-faint)] hover:bg-muted hover:text-foreground"
-	: tone === "violet"
-		? "bg-[#f4f4f5] text-[#52525b] hover:text-[#18181b]"
-		: "bg-muted text-muted-foreground hover:text-foreground";
+  ? "bg-transparent text-[var(--landing-faint)] hover:bg-muted hover:text-foreground"
+  : tone === "violet"
+    ? "bg-[#f4f4f5] text-[#52525b] hover:text-[#18181b]"
+    : "bg-muted text-muted-foreground hover:text-foreground";
 ---
 
 <div
@@ -39,8 +39,15 @@ const buttonClass = compact
   data-host-command={hostCommand ? "true" : undefined}
   data-landing-command
 >
-  <span aria-hidden="true" class={`select-none font-mono ${promptClass}`}>$</span>
-  <code class={`min-w-0 flex-1 truncate text-left font-mono ${codeClass}`} data-landing-command-text>{command}</code>
+  <span aria-hidden="true" class={`select-none font-mono ${promptClass}`}>
+    $
+  </span>
+  <code
+    class={`min-w-0 flex-1 truncate text-left font-mono ${codeClass}`}
+    data-landing-command-text
+  >
+    {command}
+  </code>
   <button
     aria-label={`Copy ${command}`}
     class={`inline-flex ${compact ? "size-6" : "size-8"} shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors ${buttonClass}`}

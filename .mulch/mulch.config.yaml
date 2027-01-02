@@ -5,7 +5,7 @@
 # `ml record` auto-creating a domain) rewrite it via the YAML serializer and
 # strip these comments.
 
-version: '1'
+version: "1"
 domains: {}
 governance:
   max_entries: 100

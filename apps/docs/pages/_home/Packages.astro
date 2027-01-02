@@ -1,25 +1,26 @@
 ---
 import { contentHref } from "blume/components/content/base-href.ts";
 import Icon from "blume/components/Icon.astro";
+
+import { OPENCODE_ICON } from "../../harness-icons.ts";
 import CopyCommand from "./CopyCommand.astro";
 import SectionHeader from "./SectionHeader.astro";
-import { OPENCODE_ICON } from "../../harness-icons.ts";
 
 const shells = [
-	{
-		name: "pi-lossless",
-		icon: "/logos/pi-color.svg",
-		title: "The Pi extension",
-		body: "The recall tools, the cockpit and the commands, with the engine inlined so the installed package stays a single artifact.",
-		command: "pi install git:github.com/RogerNavelsaker/pi-lossless",
-	},
-	{
-		name: "opencode-lossless",
-		icon: OPENCODE_ICON,
-		title: "The OpenCode plugin",
-		body: "The same engine as a plugin: recall tools, the swap point, and a per-session sidecar beside the session file.",
-		command: "opencode plugin add opencode-lossless",
-	},
+  {
+    name: "pi-lossless",
+    icon: "/logos/pi-color.svg",
+    title: "The Pi extension",
+    body: "The recall tools, the cockpit and the commands, with the engine inlined so the installed package stays a single artifact.",
+    command: "pi install git:github.com/RogerNavelsaker/pi-lossless",
+  },
+  {
+    name: "opencode-lossless",
+    icon: OPENCODE_ICON,
+    title: "The OpenCode plugin",
+    body: "The same engine as a plugin: recall tools, the swap point, and a per-session sidecar beside the session file.",
+    command: "opencode plugin add opencode-lossless",
+  },
 ];
 ---
 
@@ -41,50 +42,47 @@ const shells = [
             </h3>
           </div>
           <div class="w-full md:w-[340px] [&>[data-landing-command]]:w-full">
-            <p class="text-center text-xs text-muted-foreground">Included in the Pi extension&apos;s GitHub install.</p>
+            <p class="text-center text-xs text-muted-foreground">
+              Included in the Pi extension&apos;s GitHub install.
+            </p>
           </div>
         </div>
 
         <p class="text-muted-foreground text-sm leading-relaxed">
-          Ingest, compaction and retrieval behind a two-port host contract. One
-          engine runs in Pi, OpenCode v2, or the next host. Each install is one
-          package.
+          Ingest, compaction and retrieval behind a two-port host contract. One engine runs in Pi,
+          OpenCode v2, or the next host. Each install is one package.
         </p>
 
         <ul class="flex flex-wrap gap-x-5 gap-y-2">
-          {
-            [
-              "Verbatim ingest with FTS5",
-              "Summary pointers and a DAG frontier",
-              "No runtime dependencies",
-            ].map((bullet) => (
-              <li class="flex items-center gap-2 text-[13px] text-muted-foreground">
-                <Icon class="shrink-0 text-accent" name="check" size={13} />
-                {bullet}
-              </li>
-            ))
-          }
+          {[
+            "Verbatim ingest with FTS5",
+            "Summary pointers and a DAG frontier",
+            "No runtime dependencies",
+          ].map((bullet) => (
+            <li class="flex items-center gap-2 text-[13px] text-muted-foreground">
+              <Icon class="shrink-0 text-accent" name="check" size={13} />
+              {bullet}
+            </li>
+          ))}
         </ul>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {
-          shells.map((shell) => (
-            <div class="flex min-h-[240px] flex-col gap-3 rounded-[14px] border border-border bg-[var(--landing-surface)] p-5">
-              <div class="flex items-center gap-2">
-                <Icon name={shell.icon} size={13} />
-                <p class="font-mono text-[13.5px] text-accent">{shell.name}</p>
-              </div>
-              <h3 class="font-display font-semibold text-[17px] text-foreground tracking-tight">
-                {shell.title}
-              </h3>
-              <p class="text-[13px] text-muted-foreground leading-relaxed">{shell.body}</p>
-              <div class="mt-auto [&>[data-landing-command]]:w-full">
-                <CopyCommand command={shell.command} size="compact" tone="muted" />
-              </div>
+        {shells.map((shell) => (
+          <div class="flex min-h-[240px] flex-col gap-3 rounded-[14px] border border-border bg-[var(--landing-surface)] p-5">
+            <div class="flex items-center gap-2">
+              <Icon name={shell.icon} size={13} />
+              <p class="font-mono text-[13.5px] text-accent">{shell.name}</p>
             </div>
-          ))
-        }
+            <h3 class="font-display font-semibold text-[17px] text-foreground tracking-tight">
+              {shell.title}
+            </h3>
+            <p class="text-[13px] text-muted-foreground leading-relaxed">{shell.body}</p>
+            <div class="mt-auto [&>[data-landing-command]]:w-full">
+              <CopyCommand command={shell.command} size="compact" tone="muted" />
+            </div>
+          </div>
+        ))}
 
         <div class="relative flex h-[240px] flex-col justify-center gap-2.5 overflow-hidden rounded-[14px] border border-border bg-background p-5 md:col-span-2 xl:col-span-1">
           <div aria-hidden="true" class="landing-hatch absolute -inset-5"></div>

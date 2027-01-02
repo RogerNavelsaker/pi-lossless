@@ -3,11 +3,11 @@ import { contentHref } from "blume/components/content/base-href.ts";
 import Icon from "blume/components/Icon.astro";
 
 interface Props {
-	eyebrow: string;
-	title: string;
-	sub: string;
-	link?: { label: string; href: string };
-	linkPosition?: "below";
+  eyebrow: string;
+  title: string;
+  sub: string;
+  link?: { label: string; href: string };
+  linkPosition?: "below";
 }
 
 const { eyebrow, title, sub, link } = Astro.props;
@@ -22,16 +22,14 @@ const { eyebrow, title, sub, link } = Astro.props;
     {sub}
   </p>
 </div>
-{
-  link && (
-    <div class="mt-8 text-center">
-      <a
-        class="inline-flex items-center gap-1.5 font-medium text-accent transition-opacity hover:opacity-80"
-        href={contentHref(link.href)}
-      >
-        {link.label}
-        <Icon name="arrow-right" size={16} />
-      </a>
-    </div>
-  )
-}
+{link && (
+  <div class="mt-8 text-center">
+    <a
+      class="inline-flex items-center gap-1.5 font-medium text-accent transition-opacity hover:opacity-80"
+      href={contentHref(link.href)}
+    >
+      {link.label}
+      <Icon name="arrow-right" size={16} />
+    </a>
+  </div>
+)}

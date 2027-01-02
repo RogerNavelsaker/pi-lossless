@@ -1,6 +1,8 @@
 ---
-import PageLayout from "../components/blume/PageLayout.astro";
 import data from "blume:data";
+
+import Footer from "../components/blume/Footer.astro";
+import PageLayout from "../components/blume/PageLayout.astro";
 import FinalCta from "./_home/FinalCta.astro";
 import Hero from "./_home/Hero.astro";
 import HowItWorks from "./_home/HowItWorks.astro";
@@ -9,7 +11,6 @@ import Projection from "./_home/Projection.astro";
 import RecallTools from "./_home/RecallTools.astro";
 import Stats from "./_home/Stats.astro";
 import Zones from "./_home/Zones.astro";
-import Footer from "../components/blume/Footer.astro";
 
 const { config } = data;
 const pageTitle = `${config.title}: nothing is lost, the model sees less`;

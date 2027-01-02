@@ -47,11 +47,9 @@ const cards =
 ---
 
 <CardGroup cols={2}>
-  {
-    cards.map((card) => (
-      <Card title={card.title} href={card.href} icon={card.icon} cta={card.cta}>
-        {card.body}
-      </Card>
-    ))
-  }
+  {cards.map((card) => (
+    <Card title={card.title} href={card.href} icon={card.icon} cta={card.cta}>
+      {card.body}
+    </Card>
+  ))}
 </CardGroup>

@@ -1,17 +1,6 @@
 ---
-import Ask from "blume:ask";
-import data from "blume:data";
-import { withBase, withMountedBase } from "blume/components/islands/base-path.ts";
-import { newTabAttrs } from "blume/core/new-tab.ts";
-import type { ComponentOverride } from "blume/core/define-components.ts";
-import { EN_UI } from "blume/core/i18n-ui.ts";
-import type { UIStrings } from "blume/core/i18n-ui.ts";
-import type {
-  LocaleSwitchOption,
-  Navigation,
-  NavSelector as NavSelectorConfig,
-} from "blume/core/types.ts";
 import Icon from "blume/components/Icon.astro";
+import { withBase, withMountedBase } from "blume/components/islands/base-path.ts";
 import LanguageSwitcher from "blume/components/layout/LanguageSwitcher.astro";
 import Logo from "blume/components/layout/Logo.astro";
 import { currentTabForRoute } from "blume/components/layout/nav-utils.ts";
@@ -19,6 +8,17 @@ import NavSelector from "blume/components/layout/NavSelector.astro";
 import NavTabMenu from "blume/components/layout/NavTabMenu.astro";
 import { resolveSlot } from "blume/components/layout/overrides.ts";
 import Search from "blume/components/layout/Search.astro";
+import type { ComponentOverride } from "blume/core/define-components.ts";
+import { EN_UI } from "blume/core/i18n-ui.ts";
+import type { UIStrings } from "blume/core/i18n-ui.ts";
+import { newTabAttrs } from "blume/core/new-tab.ts";
+import type {
+  LocaleSwitchOption,
+  Navigation,
+  NavSelector as NavSelectorConfig,
+} from "blume/core/types.ts";
+import Ask from "blume:ask";
+import data from "blume:data";
 
 interface Props {
   site: { title: string };
@@ -73,17 +73,14 @@ const {
 
 const n = { ...EN_UI.nav, ...navStrings };
 
-const repoUrl =
-  navigation.repoUrl ?? "https://github.com/RogerNavelsaker/pi-lossless";
+const repoUrl = navigation.repoUrl ?? "https://github.com/RogerNavelsaker/pi-lossless";
 
 const LogoSlot = resolveSlot(layout.Logo, Logo);
 const SearchSlot = resolveSlot(layout.Search, Search);
 
 const showNavToggle = hasDrawer && (hasSidebar || navigation.tabs.length > 0);
 const activeTab = currentTabForRoute(navigation.tabs, route, navigation.root);
-const tabsNavClass = hasSidebar
-  ? "hidden shrink-0 gap-1 md:flex"
-  : "hidden shrink-0 gap-1 lg:flex";
+const tabsNavClass = hasSidebar ? "hidden shrink-0 gap-1 md:flex" : "hidden shrink-0 gap-1 lg:flex";
 
 const iconButton =
   "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
@@ -108,113 +105,86 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
   data-blume-header-transparent={transparent ? "" : undefined}
 >
   <div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1">
-    {
-      showNavToggle && (
-        <button
-          aria-controls="blume-nav-drawer"
-          aria-expanded="false"
-          aria-label={n.toggleNavigation}
-          class={`${iconButton} lg:hidden`}
-          data-blume-nav-toggle
-          type="button"
-        >
-          <Icon name="menu" size={20} />
-        </button>
-      )
-    }
+    {showNavToggle && (
+      <button
+        aria-controls="blume-nav-drawer"
+        aria-expanded="false"
+        aria-label={n.toggleNavigation}
+        class={`${iconButton} lg:hidden`}
+        data-blume-nav-toggle
+        type="button"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+    )}
     <LogoSlot locale={locale} logo={logo} site={site} />
-    {
-      navigation.selectors.length > 0 && (
-        <div class:list={["flex items-center gap-1.5", switcherClass]}>
-          {navigation.selectors.map((selector) => (
-            <NavSelector route={route} selector={selector} />
-          ))}
-        </div>
-      )
-    }
+    {navigation.selectors.length > 0 && (
+      <div class:list={["flex items-center gap-1.5", switcherClass]}>
+        {navigation.selectors.map((selector) => (
+          <NavSelector route={route} selector={selector} />
+        ))}
+      </div>
+    )}
   </div>
-  {
-    navigation.tabs.length > 0 && (
-      <nav aria-label={n.sections} class:list={[tabsNavClass, "lg:col-start-2"]}>
-        {navigation.tabs.map((tab) =>
-          tab.items && tab.items.length > 0 ? (
-            <NavTabMenu
-              active={tab === activeTab}
-              route={route}
-              tab={tab}
-              variant="bar"
-            />
-          ) : (
-            <a
-              aria-current={tab === activeTab ? "page" : undefined}
-              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:text-foreground"
-              href={withMountedBase(tab.href ?? tab.path)}
-            >
-              {tab.icon && (
-                <Icon class="shrink-0" name={tab.icon} size={14} />
-              )}
-              {tab.label}
-            </a>
-          )
-        )}
-      </nav>
-    )
-  }
+  {navigation.tabs.length > 0 && (
+    <nav aria-label={n.sections} class:list={[tabsNavClass, "lg:col-start-2"]}>
+      {navigation.tabs.map((tab) =>
+        tab.items && tab.items.length > 0 ? (
+          <NavTabMenu active={tab === activeTab} route={route} tab={tab} variant="bar" />
+        ) : (
+          <a
+            aria-current={tab === activeTab ? "page" : undefined}
+            class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:text-foreground"
+            href={withMountedBase(tab.href ?? tab.path)}
+          >
+            {tab.icon && <Icon class="shrink-0" name={tab.icon} size={14} />}
+            {tab.label}
+          </a>
+        ),
+      )}
+    </nav>
+  )}
   <div class="flex-1 lg:hidden"></div>
   <div class="flex shrink-0 items-center gap-1 lg:col-start-3 lg:justify-self-end">
-    {
-      versionSelector && (
-        <div class={switcherClass}>
-          <NavSelector align="end" route={route} selector={versionSelector} />
-        </div>
-      )
-    }
-    {
-      localeSwitch && localeSwitch.length > 1 && (
-        <div class={switcherClass}>
-          <LanguageSwitcher
-            label={switcherStrings?.label ?? "Language"}
-            options={localeSwitch}
-            untranslatedLabel={switcherStrings?.untranslated ?? "Not translated"}
-          />
-        </div>
-      )
-    }
-    {
-      (navigation.actions ?? []).map((action) => (
-        <a
-          class={actionClass}
-          href={withBase(action.href)}
-          {...newTabAttrs(action.href)}
-        >
-          {action.label}
-        </a>
-      ))
-    }
-    {
-      navigation.cta && (
-        <a
-          class={ctaClass}
-          href={withBase(navigation.cta.href)}
-          {...newTabAttrs(navigation.cta.href)}
-        >
-          {navigation.cta.label}
-          <Icon name="chevron-right" size={14} />
-        </a>
-      )
-    }
-    {
-      searchEnabled && (
-        <SearchSlot
-          assistantEnabled={assistantEnabled}
-          locale={searchLocale}
-          navigation={navigation}
-          popularPages={data.config.search.popular}
-          strings={searchStrings}
-          version={searchVersion}
+    {versionSelector && (
+      <div class={switcherClass}>
+        <NavSelector align="end" route={route} selector={versionSelector} />
+      </div>
+    )}
+    {localeSwitch && localeSwitch.length > 1 && (
+      <div class={switcherClass}>
+        <LanguageSwitcher
+          label={switcherStrings?.label ?? "Language"}
+          options={localeSwitch}
+          untranslatedLabel={switcherStrings?.untranslated ?? "Not translated"}
         />
-      )
-    }
+      </div>
+    )}
+    {(navigation.actions ?? []).map((action) => (
+      <a class={actionClass} href={withBase(action.href)} {...newTabAttrs(action.href)}>
+        {action.label}
+      </a>
+    ))}
+    {navigation.cta && (
+      <a
+        class={ctaClass}
+        href={withBase(navigation.cta.href)}
+        {...newTabAttrs(navigation.cta.href)}
+      >
+        {navigation.cta.label}
+        <Icon name="chevron-right" size={14} />
+      </a>
+    )}
+    {searchEnabled && (
+      <SearchSlot
+        assistantEnabled={assistantEnabled}
+        locale={searchLocale}
+        navigation={navigation}
+        popularPages={data.config.search.popular}
+        strings={searchStrings}
+        version={searchVersion}
+      />
+    )}
     <a
       aria-label={n.githubRepository}
       class={iconButton}
@@ -222,16 +192,8 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
       href={repoUrl}
       {...newTabAttrs(repoUrl)}
     >
-      <svg
-        aria-hidden="true"
-        fill="currentColor"
-        height="18"
-        viewBox="0 0 24 24"
-        width="18"
-      >
-        <path
-          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-        ></path>
+      <svg aria-hidden="true" fill="currentColor" height="18" viewBox="0 0 24 24" width="18">
+        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
       </svg>
     </a>
     <details class="relative" data-theme-switcher>
@@ -239,9 +201,15 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
         aria-label="Theme"
         class={`${iconButton} list-none [&::-webkit-details-marker]:hidden`}
       >
-        <span data-theme-icon="light"><Icon name="sun" size={18} /></span>
-        <span data-theme-icon="dark"><Icon name="moon" size={18} /></span>
-        <span data-theme-icon="system"><Icon name="monitor" size={18} /></span>
+        <span data-theme-icon="light">
+          <Icon name="sun" size={18} />
+        </span>
+        <span data-theme-icon="dark">
+          <Icon name="moon" size={18} />
+        </span>
+        <span data-theme-icon="system">
+          <Icon name="monitor" size={18} />
+        </span>
       </summary>
       <div class="absolute end-0 top-full z-50 mt-2 flex w-40 flex-col gap-0.5 rounded-xl border border-border bg-background p-1.5 shadow-xl">
         <button
@@ -252,7 +220,9 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
         >
           <Icon name="sun" size={16} />
           <span class="flex-1">Light</span>
-          <span data-theme-check="light"><Icon class="text-accent" name="check" size={14} /></span>
+          <span data-theme-check="light">
+            <Icon class="text-accent" name="check" size={14} />
+          </span>
         </button>
         <button
           class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
@@ -262,7 +232,9 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
         >
           <Icon name="moon" size={16} />
           <span class="flex-1">Dark</span>
-          <span data-theme-check="dark"><Icon class="text-accent" name="check" size={14} /></span>
+          <span data-theme-check="dark">
+            <Icon class="text-accent" name="check" size={14} />
+          </span>
         </button>
         <button
           class="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground"
@@ -272,7 +244,9 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
         >
           <Icon name="monitor" size={16} />
           <span class="flex-1">System</span>
-          <span data-theme-check="system"><Icon class="text-accent" name="check" size={14} /></span>
+          <span data-theme-check="system">
+            <Icon class="text-accent" name="check" size={14} />
+          </span>
         </button>
       </div>
     </details>
@@ -320,14 +294,18 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
       current = next;
       paint(next);
       if (persist) {
-        for (const open of document.querySelectorAll("details[data-theme-switcher][open]")) open.open = false;
+        for (const open of document.querySelectorAll("details[data-theme-switcher][open]"))
+          open.open = false;
       }
     };
     const sync = () => {
       current = modeOf();
       root.dataset.themeMode = current;
       for (const button of document.querySelectorAll("[data-theme-option]")) {
-        button.setAttribute("aria-pressed", button.dataset.themeOption === current ? "true" : "false");
+        button.setAttribute(
+          "aria-pressed",
+          button.dataset.themeOption === current ? "true" : "false",
+        );
       }
     };
     if (!window.__blumeThemeMenu) {
@@ -349,7 +327,8 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
       });
       document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape") return;
-        for (const open of document.querySelectorAll("details[data-theme-switcher][open]")) open.open = false;
+        for (const open of document.querySelectorAll("details[data-theme-switcher][open]"))
+          open.open = false;
       });
       media.addEventListener("change", () => {
         if (current === "system") select("system", false);
@@ -382,7 +361,6 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
     color: var(--blume-foreground);
   }
 </style>
-
 
 <style is:global>
   [data-blume-tooltip] {
