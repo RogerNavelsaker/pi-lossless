@@ -1,8 +1,9 @@
 ---
-import PageLayout from "../components/blume/PageLayout.astro";
 import { contentHref } from "blume/components/content/base-href.ts";
 import { withBase } from "blume/components/islands/base-path.ts";
 import data from "blume:data";
+
+import PageLayout from "../components/blume/PageLayout.astro";
 import { CURATED_POPULAR } from "../components/curated-popular";
 
 export const prerender = true;
@@ -11,8 +12,8 @@ const { config } = data;
 const site = { description: config.description, title: config.title };
 
 const popular = CURATED_POPULAR.map(({ route, label }) => ({
-	href: contentHref(route),
-	label,
+  href: contentHref(route),
+  label,
 }));
 ---
 
@@ -33,21 +34,13 @@ const popular = CURATED_POPULAR.map(({ route, label }) => ({
   ui={data.ui}
   x={config.x}
 >
-  <div
-    class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-8 px-6 py-24 text-center"
-  >
-    <p
-      class="font-bold text-7xl text-muted-foreground tracking-tight sm:text-8xl"
-    >
-      404
-    </p>
+  <div class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-8 px-6 py-24 text-center">
+    <p class="font-bold text-7xl text-muted-foreground tracking-tight sm:text-8xl">404</p>
     <div class="space-y-3">
-      <h1 class="font-semibold text-2xl text-foreground sm:text-3xl">
-        No doc at this address
-      </h1>
+      <h1 class="font-semibold text-2xl text-foreground sm:text-3xl">No doc at this address</h1>
       <p class="text-muted-foreground">
-        Check the URL, use search, or start from Getting started. Every page
-        also has a Markdown twin: append <code>.md</code> to a docs URL.
+        Check the URL, use search, or start from Getting started. Every page also has a Markdown
+        twin: append <code>.md</code> to a docs URL.
       </p>
     </div>
     <div class="flex flex-wrap items-center justify-center gap-3">
@@ -69,13 +62,11 @@ const popular = CURATED_POPULAR.map(({ route, label }) => ({
       class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-border border-t pt-6 text-muted-foreground text-sm"
     >
       <span class="text-xs tracking-wider uppercase">Start here</span>
-      {
-        popular.map((link) => (
-          <a class="transition-colors hover:text-foreground" href={link.href}>
-            {link.label}
-          </a>
-        ))
-      }
+      {popular.map((link) => (
+        <a class="transition-colors hover:text-foreground" href={link.href}>
+          {link.label}
+        </a>
+      ))}
     </nav>
   </div>
 </PageLayout>

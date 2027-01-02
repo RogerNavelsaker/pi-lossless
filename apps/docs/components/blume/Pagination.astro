@@ -1,9 +1,9 @@
 ---
+import Icon from "blume/components/Icon.astro";
 import { withBase } from "blume/components/islands/base-path.ts";
+import type { FlatPage } from "blume/components/layout/nav-utils.ts";
 import { EN_UI } from "blume/core/i18n-ui.ts";
 import type { UIStrings } from "blume/core/i18n-ui.ts";
-import type { FlatPage } from "blume/components/layout/nav-utils.ts";
-import Icon from "blume/components/Icon.astro";
 
 import { HOSTS, hostFromRoute } from "../../harness-nav.ts";
 
@@ -42,44 +42,42 @@ const showPrev = prevHost === undefined || currentHost === undefined || prevHost
 const showNext = nextHost === undefined || currentHost === undefined || nextHost.id === currentHost;
 ---
 
-{
-  (prev || next) && (
-    <nav
-      aria-label={s.pagination}
-      class="mx-auto mt-12 flex max-w-[42rem] justify-between gap-4 border-border border-t pt-6 max-md:flex-col"
-    >
-      {prev && showPrev ? (
-        <a
-          class="flex max-w-[48%] flex-1 items-center gap-2 rounded-blume border border-border px-4 py-3 text-foreground transition-colors hover:border-foreground max-md:max-w-full"
-          href={withBase(prev.route)}
-        >
-          <Icon class="rtl:-scale-x-100" name="arrow-left" size={16} />
-          <span>
-            <span class="flex items-center gap-1.5 text-muted-foreground text-xs">
-              {prevHost && <Icon name={prevHost.icon} size={12} />}
-              {prevHost ? `${s.previous} in ${prevHost.label}` : s.previous}
-            </span>
-            <span class="block font-medium">{prev.label}</span>
+{(prev || next) && (
+  <nav
+    aria-label={s.pagination}
+    class="mx-auto mt-12 flex max-w-[42rem] justify-between gap-4 border-border border-t pt-6 max-md:flex-col"
+  >
+    {prev && showPrev ? (
+      <a
+        class="flex max-w-[48%] flex-1 items-center gap-2 rounded-blume border border-border px-4 py-3 text-foreground transition-colors hover:border-foreground max-md:max-w-full"
+        href={withBase(prev.route)}
+      >
+        <Icon class="rtl:-scale-x-100" name="arrow-left" size={16} />
+        <span>
+          <span class="flex items-center gap-1.5 text-muted-foreground text-xs">
+            {prevHost && <Icon name={prevHost.icon} size={12} />}
+            {prevHost ? `${s.previous} in ${prevHost.label}` : s.previous}
           </span>
-        </a>
-      ) : (
-        <span />
-      )}
-      {next && showNext && (
-        <a
-          class="ms-auto flex max-w-[48%] flex-1 items-center justify-end gap-2 rounded-blume border border-border px-4 py-3 text-end text-foreground transition-colors hover:border-foreground max-md:max-w-full"
-          href={withBase(next.route)}
-        >
-          <span>
-            <span class="flex items-center justify-end gap-1.5 text-muted-foreground text-xs">
-              {nextHost && <Icon name={nextHost.icon} size={12} />}
-              {nextHost ? `${s.next} in ${nextHost.label}` : s.next}
-            </span>
-            <span class="block font-medium">{next.label}</span>
+          <span class="block font-medium">{prev.label}</span>
+        </span>
+      </a>
+    ) : (
+      <span />
+    )}
+    {next && showNext && (
+      <a
+        class="ms-auto flex max-w-[48%] flex-1 items-center justify-end gap-2 rounded-blume border border-border px-4 py-3 text-end text-foreground transition-colors hover:border-foreground max-md:max-w-full"
+        href={withBase(next.route)}
+      >
+        <span>
+          <span class="flex items-center justify-end gap-1.5 text-muted-foreground text-xs">
+            {nextHost && <Icon name={nextHost.icon} size={12} />}
+            {nextHost ? `${s.next} in ${nextHost.label}` : s.next}
           </span>
-          <Icon class="rtl:-scale-x-100" name="arrow-right" size={16} />
-        </a>
-      )}
-    </nav>
-  )
-}
+          <span class="block font-medium">{next.label}</span>
+        </span>
+        <Icon class="rtl:-scale-x-100" name="arrow-right" size={16} />
+      </a>
+    )}
+  </nav>
+)}
